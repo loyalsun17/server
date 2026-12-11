@@ -1,0 +1,22 @@
+{
+  "name": "botserver",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "npm run dev:backend & npm run dev:frontend",
+    "db:init": "npm run db:init --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "start:backend": "npm run start --prefix backend",
+    "start:frontend": "npm run start --prefix frontend",
+    "start:prod": "pm2 start ecosystem.config.cjs",
+    "stop:prod": "pm2 stop ecosystem.config.cjs",
+    "restart:prod": "pm2 restart ecosystem.config.cjs",
+    "logs:prod": "pm2 logs",
+    "minify:bot": "node security-bot/tools/minify-bot.js"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1",
+    "terser": "^5.44.0"
+  }
+}

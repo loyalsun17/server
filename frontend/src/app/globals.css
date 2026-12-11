@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans), var(--default-font-family), ui-sans-serif, system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ——— Themed scrollbars (native overflow + Radix ScrollArea) ——— */
+:root {
+  --app-scrollbar-size: 10px;
+  --app-scrollbar-thumb: var(--gray-a8);
+  --app-scrollbar-thumb-hover: var(--accent-a10);
+  --app-scrollbar-track: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-scrollbar-thumb) var(--app-scrollbar-track);
+}
+
+/* Chromium, Safari, Edge */
+*::-webkit-scrollbar {
+  width: var(--app-scrollbar-size);
+  height: var(--app-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--app-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--app-scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--app-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.rt-ScrollAreaScrollbar {
+  background-color: transparent;
+  padding: 2px;
+}
+
+.rt-ScrollAreaThumb {
+  background-color: var(--app-scrollbar-thumb);
+}
+
+.rt-ScrollAreaScrollbar:hover .rt-ScrollAreaThumb,
+.rt-ScrollAreaThumb:hover {
+  background-color: var(--app-scrollbar-thumb-hover);
+}
+
+/* ——— Radix-site inspired canvas ——— */
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--gray-1);
+  background-image: radial-gradient(
+      ellipse 120% 80% at 50% -30%,
+      var(--accent-a3),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 100% 0%,
+      var(--iris-a2, var(--accent-a2)),
+      transparent 45%
+    ),
+    radial-gradient(circle at 1px 1px, var(--gray-a4) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 20px 20px;
+  background-position: center top, top right, center;
+}
+
+html.dark .site-backdrop {
+  background-color: var(--gray-1);
+  background-image: radial-gradient(
+      ellipse 100% 70% at 50% -25%,
+      var(--accent-a4),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 0% 100%,
+      var(--violet-a3, var(--accent-a3)),
+      transparent 40%
+    ),
+    radial-gradient(circle at 1px 1px, var(--gray-a3) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 20px 20px;
+}
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Dashboard: sidebars stay viewport height; only main scrolls */
+.site-app-frame {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-app-frame__row {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.site-app-sidebar {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.site-panel {
+  background: color-mix(in oklab, var(--color-panel-solid) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.site-main {
+  background: transparent;
+}
+
+.site-page {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.site-surface {
+  background: color-mix(in oklab, var(--color-panel-solid) 78%, transparent);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  border: 1px solid var(--gray-a5);
+  box-shadow: var(--shadow-2);
+  border-radius: var(--radius-3);
+}
+
+/* Icons beside labels — match text cap height, no extra inline gap */
+.inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.inline-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* OS brand icons set their own pixel box — avoid stretching to row height */
+.target-os-icon svg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.icon-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.icon-title-row .rt-Heading {
+  line-height: 1.2;
+  margin: 0;
+}
